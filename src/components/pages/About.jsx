@@ -275,23 +275,12 @@ const About = () => {
         <h1 className="text-[36px] md:text-[36px] lg:text-[36px] leading-[1.2] mt-10 sm:leading-[43px] text-[#293339] mb-[20px] sm:mb-[25px] md:mb-[20px]">
           About Us
         </h1>
-       <div className="grid grid-cols-1 md:grid-cols-2 gap-y-[20px] md:gap-y-0 md:gap-x-[80px]">
-
-  {/* Left Side */}
-  <div
-    className="about-rich-text whitespace-pre-line text-[18px] leading-[1.55] text-[#293339]"
-    dangerouslySetInnerHTML={renderRichText(about.aboutUsText)}
-  >
-  </div>
-
-  {/* Right Side */}
-  <div
-    className="about-rich-text whitespace-pre-line text-[18px] leading-[1.55] text-[#293339]"
-    dangerouslySetInnerHTML={renderRichText(about.aboutUsRightText)}
-  >
-  </div>
-
-</div>
+        <div
+          className="about-rich-text whitespace-pre-line text-[18px] leading-[1.55] text-[#293339]"
+          dangerouslySetInnerHTML={renderRichText(
+            [about.aboutUsText, about.aboutUsRightText].filter(Boolean).join(" "),
+          )}
+        />
 
         {/* ON ASSIGNMENT*/}
         <div className="mt-[90px] md:mt-[65px] lg:mt-[65px] max-sm:mb-10">
