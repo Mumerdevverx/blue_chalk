@@ -353,7 +353,7 @@ const Home = ({ isToHome = false }) => {
                 <img
                   src={image.url}
                   alt={`Blue Chalk project ${index + 2}`}
-                  className={`absolute top-11 inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${
+                  className={`absolute top-11 inset-0 h-full w-full object-fit transition-opacity duration-700 ease-in-out ${
                     isActive ? "home-slide-up" : ""
                   }`}
                   style={{ opacity: isActive ? 1 : 0 }}
