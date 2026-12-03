@@ -139,23 +139,25 @@ const Contact = () => {
   const portland = getOffice("portland");
 
   // Colors apply karne ka function (Default aur Hover dono ke liye)
-  const applyColors = (mapInstance, isHovered) => {
+  const applyColors = (mapInstance, isHovered, isPortland = false) => {
     if (!mapInstance || typeof mapInstance.setPaintProperty !== "function")
       return;
 
+    const roadColor = isPortland ? "#C8C8C8" : "#ffffff";
+
     if (isHovered) {
-      // HOVER STATE (Blue water, white roads)
+      // HOVER STATE (Blue water)
       mapInstance.setPaintProperty("water", "fill-color", "#1893D2");
-      mapInstance.setPaintProperty("road-simple", "line-color", "#ffffff");
-      mapInstance.setPaintProperty("road-street", "line-color", "#ffffff");
-      mapInstance.setPaintProperty("road-street-low", "line-color", "#ffffff");
+      mapInstance.setPaintProperty("road-simple", "line-color", roadColor);
+      mapInstance.setPaintProperty("road-street", "line-color", roadColor);
+      mapInstance.setPaintProperty("road-street-low", "line-color", roadColor);
       mapInstance.setPaintProperty("background", "background-color", "#f0f4f8");
     } else {
-      // DEFAULT STATE (Grey water #7D7D7D, white roads)
+      // DEFAULT STATE (Grey water #7D7D7D)
       mapInstance.setPaintProperty("water", "fill-color", "#7D7D7D");
-      mapInstance.setPaintProperty("road-simple", "line-color", "#ffffff");
-      mapInstance.setPaintProperty("road-street", "line-color", "#ffffff");
-      mapInstance.setPaintProperty("road-street-low", "line-color", "#ffffff");
+      mapInstance.setPaintProperty("road-simple", "line-color", roadColor);
+      mapInstance.setPaintProperty("road-street", "line-color", roadColor);
+      mapInstance.setPaintProperty("road-street-low", "line-color", roadColor);
       mapInstance.setPaintProperty("background", "background-color", "#ffffff");
     }
   };
@@ -303,11 +305,11 @@ const Contact = () => {
             className="aspect-square lg:aspect-auto lg:h-[450px] w-full bg-gray-200 relative overflow-hidden"
             onMouseEnter={() => {
               setHoveredMap("portland");
-              applyColors(portlandMap, true);
+              applyColors(portlandMap, true, true);
             }}
             onMouseLeave={() => {
               setHoveredMap(null);
-              applyColors(portlandMap, false);
+              applyColors(portlandMap, false, true);
             }}
           >
             <MapStyles />
@@ -329,7 +331,7 @@ const Contact = () => {
                   style={{ width: "100%", height: "100%" }}
                   onLoad={(e) => {
                     setPortlandMap(e.target);
-                    applyColors(e.target, false);
+                    applyColors(e.target, false, true);
                   }}
                 >
                   <Marker
