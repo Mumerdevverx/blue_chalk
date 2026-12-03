@@ -162,7 +162,7 @@ const Contact = () => {
     }
   };
 
-  const applyPortlandLabelStyles = (mapInstance) => {
+  const applyMapLabelStyles = (mapInstance) => {
     mapInstance.getStyle().layers.forEach((layer) => {
       if (layer.type !== "symbol" || !layer.layout?.["text-field"]) return;
 
@@ -218,6 +218,7 @@ const Contact = () => {
                   onLoad={(e) => {
                     setBrooklynMap(e.target);
                     applyColors(e.target, false);
+                    applyMapLabelStyles(e.target);
                   }}
                 >
                   <Marker
@@ -342,7 +343,7 @@ const Contact = () => {
                   onLoad={(e) => {
                     setPortlandMap(e.target);
                     applyColors(e.target, false, true);
-                    applyPortlandLabelStyles(e.target);
+                    applyMapLabelStyles(e.target);
                   }}
                 >
                   <Marker

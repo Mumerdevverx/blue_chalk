@@ -4,7 +4,7 @@ import facebook from "../../assets/footerlogo/facebook.svg";
 import instagram from "../../assets/footerlogo/instagram.svg";
 import mail from "../../assets/footerlogo/mail.svg";
 import phone from "../../assets/footerlogo/phone.svg";
-import whitetwitter from "../../assets/footerlogo/whitetwitter.svg";
+// import whitetwitter from "../../assets/footerlogo/whitetwitter.svg";
 import API_BASE_URL from "../../config/api";
 
 // ✅ FALLBACK DATA (agar API fail ho)
@@ -87,7 +87,7 @@ const Footer = () => {
           <div className="flex items-center mt-[32px] gap-3">
             <img src={phone} alt="Phone" className="w-[16px] h-[16px]" />
             <span className="text-[16px] text-[#C2BBB6]">{data.phone}</span>
-            <img src={whitetwitter} alt="Phone" className="w-[16px] h-[16px] ml-4" />
+            {/* <img src={whitetwitter} alt="Phone" className="w-[16px] h-[16px] ml-4" /> */}
           </div>
 
           {/* ✅ DYNAMIC EMAIL */}
