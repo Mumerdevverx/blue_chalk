@@ -143,7 +143,7 @@ const Contact = () => {
     if (!mapInstance || typeof mapInstance.setPaintProperty !== "function")
       return;
 
-    const roadColor = isPortland ? "#C8C8C8" : "#ffffff";
+    const roadColor = isPortland ? "#D6D6D6" : "#ffffff";
 
     if (isHovered) {
       // HOVER STATE (Blue water)
@@ -160,6 +160,16 @@ const Contact = () => {
       mapInstance.setPaintProperty("road-street-low", "line-color", roadColor);
       mapInstance.setPaintProperty("background", "background-color", "#ffffff");
     }
+  };
+
+  const applyPortlandLabelStyles = (mapInstance) => {
+    mapInstance.getStyle().layers.forEach((layer) => {
+      if (layer.type !== "symbol" || !layer.layout?.["text-field"]) return;
+
+      mapInstance.setPaintProperty(layer.id, "text-color", "#606060");
+      mapInstance.setPaintProperty(layer.id, "text-halo-color", "#ffffff");
+      mapInstance.setPaintProperty(layer.id, "text-halo-width", 1.2);
+    });
   };
 
   if (loading) {
@@ -332,6 +342,7 @@ const Contact = () => {
                   onLoad={(e) => {
                     setPortlandMap(e.target);
                     applyColors(e.target, false, true);
+                    applyPortlandLabelStyles(e.target);
                   }}
                 >
                   <Marker
