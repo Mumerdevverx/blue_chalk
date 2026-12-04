@@ -357,7 +357,7 @@ const About = () => {
       {/* CAREERS */}
      {/* ================= CAREERS ================= */}
 <section id="careers" className="w-full scroll-mt-[90px] mx-auto mt-[60px] md:mt-[76px] lg:mt-[60px] pb-[60px] md:pb-[50px] lg:pb-[60px] lg:px-23 md:px-13 px-7">
-  <h2 className="text-[36px] md:text-[32px] lg:text-[36px] leading-[1.2] font-normal text-[#152B3D] mb-[40px] sm:mb-[50px] md:mb-[75px]">
+  <h2 className="text-[36px] md:text-[32px] lg:text-[36px] leading-[1.2] font-normal text-[#152B3D] mb-[20px] sm:mb-[24px] md:mb-[32px]">
     Careers
   </h2>
 
