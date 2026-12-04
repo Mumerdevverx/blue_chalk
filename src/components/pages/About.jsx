@@ -139,7 +139,6 @@ const Filmstrip = ({ images = [] }) => {
               data-caption={item.caption || ""}
               data-href={item.href || undefined}
               style={{
-                backgroundImage: `url("${item.src}")`,
                 width: isExpanded && targetWidth ? `${targetWidth}px` : undefined,
               }}
               onMouseEnter={() => setExpandedIndex(index)}
@@ -148,6 +147,12 @@ const Filmstrip = ({ images = [] }) => {
                 if (item.href) window.open(item.href, "_blank");
               }}
             >
+              <img
+                className="filmstrip-image"
+                src={item.src}
+                alt={item.caption || ""}
+                draggable={false}
+              />
               <div className="filmstrip-caption">{item.caption || ""}</div>
             </div>
           );

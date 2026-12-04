@@ -88,9 +88,15 @@ const AboutAwards = () => {
         {awards.map((award, index) => (
           <div
             key={award._id || index}
-            className="border-t border-[#D9D9D9] pt-2.5 flex items-center justify-between min-h-[60px] sm:min-h-[65px] md:min-h-[70px] transition-colors duration-200 px-2 sm:px-3 md:px-0"
+            className="border-t border-[#D9D9D9] pt-2.5 flex items-center gap-3 sm:gap-4 min-h-[60px] sm:min-h-[65px] md:min-h-[70px] transition-colors duration-200 px-2 sm:px-3 md:px-0"
           >
-            <h3 className="text-[18px] md:text-[18px] font-bold text-[#C2BBB6] flex-1 pr-2">
+            <img
+              src={getImageUrl(award.image)}
+              alt={award.title}
+              className="w-[40px] h-[40px] sm:w-[45px] sm:h-[45px] md:w-[50px] md:h-[50px] object-contain flex-shrink-0"
+              loading="lazy"
+            />
+            <h3 className="text-[18px] md:text-[18px] font-bold text-[#C2BBB6] min-w-0">
               <Link
                 to={`/awardpage/${award.slug}`}
                 className="text-[#0089D0] hover:border-b border-[#0089D0] transition-all duration-200 pb-0.5"
@@ -98,12 +104,6 @@ const AboutAwards = () => {
                 {award.title}
               </Link>
             </h3>
-            <img
-              src={getImageUrl(award.image)}
-              alt={award.title}
-              className="w-[40px] h-[40px] sm:w-[45px] sm:h-[45px] md:w-[50px] md:h-[50px] object-contain flex-shrink-0"
-              loading="lazy"
-            />
           </div>
         ))}
       </div>
