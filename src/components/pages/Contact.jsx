@@ -430,18 +430,18 @@ const Contact = () => {
       <div className="bg-[#F5F4F2] border-t font-basis-web border-gray-200 py-12 sm:py-16 lg:py-20 px-7 md:px-12 lg:px-25">
         <div className=" ">
           <div>
-            <h2 className="text-[36px] font-basis-web text-[#C2BBB6] leading-[43px] mb-4 lg:mb-4">
+            <h2 className="text-[36px] font-basis-web text-[#8C8580] leading-[43px] mb-4 lg:mb-4">
               Get Our Newsletter
             </h2>
           </div>
           <div className="lg:flex lg:items-center lg:justify-between ">
             <div className="">
-              <p className="hidden lg:block text-base sm:text-lg lg:text-[15px] leading-[22px] text-[#9EA2AA] ">
+              <p className="hidden lg:block text-base sm:text-lg lg:text-[15px] leading-[22px] text-[#6B7377] ">
                 Subscribe to our newsletter <br />
                 to keep up to date on new <br /> projects from Blue Chalk <br />{" "}
                 Media.
               </p>
-              <p className="lg:hidden block text-[15px] leading-[22px] text-[#9EA2AA]">
+              <p className="lg:hidden block text-[15px] leading-[22px] text-[#6B7377]">
                 Subscribe to our newsletter to keep up to date on new projects
                 from Blue Chalk Media.
               </p>

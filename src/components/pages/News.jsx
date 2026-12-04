@@ -142,7 +142,7 @@ const News = () => {
             <h1 className="text-[36px] ml-22 md:text-[36px] font-normal leading-[43px] text-[#152B3D]">News</h1>
           </div>
           <div className="hidden w-[28%] lg:block">
-            <h1 className="text-[28px] font-normal lg:pt-4 leading-[43px] text-[#c5c0bd] sm:text-[30px] md:text-[36px]">Work With Us</h1>
+            <h1 className="text-[28px] font-normal lg:pt-4 leading-[43px] text-[#8C8580] sm:text-[30px] md:text-[36px]">Work With Us</h1>
           </div>
         </div>
 
@@ -197,9 +197,9 @@ const News = () => {
           </div>
 
           <div className="w-full border-[#eeeeee] pt-[40px] lg:px-0 md:px-0 lg:w-[27%] lg:pl-[34px] lg:pt-[5px] max-sm:px-8">
-            <h1 className="lg:hidden block mb-[30px] text-[36px] font-normal leading-[43px] text-[#c5c0bd] md:text-[36px] mt-10">Work With Us</h1>
+            <h1 className="lg:hidden block mb-[30px] text-[36px] font-normal leading-[43px] text-[#8C8580] md:text-[36px] mt-10">Work With Us</h1>
             <div>
-              <p className="text-[15px] text-[#777f83] md:text-[15px] leading-[22px]">Use the email below to reach out.</p>
+              <p className="text-[15px] text-[#6B7377] md:text-[15px] leading-[22px]">Use the email below to reach out.</p>
               <a
                 href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(publicEmail)}`}
                 target="_blank"
@@ -211,8 +211,8 @@ const News = () => {
               </a>
             </div>
             <div className="mt-[70px] sm:mt-[80px] md:mt-[90px] lg:mt-[60px]">
-              <h2 className="text-[36px] font-normal leading-[43px] text-[#c5c0bd] md:text-[36px]">Get Our Newsletter</h2>
-              <p className="mt-[28px] text-[15px] leading-[22px] text-[#777f83] md:text-[15px]">Subscribe to our newsletter to keep up to date on new projects from Blue Chalk Media.</p>
+              <h2 className="text-[36px] font-normal leading-[43px] text-[#8C8580] md:text-[36px]">Get Our Newsletter</h2>
+              <p className="mt-[28px] text-[15px] leading-[22px] text-[#6B7377] md:text-[15px]">Subscribe to our newsletter to keep up to date on new projects from Blue Chalk Media.</p>
               <form className="mt-[20px] w-full" onSubmit={handleNewsletterSubmit} noValidate>
                 <input type="text" name="name" placeholder="Name*" className="h-[38px] w-full border-b border-[#d9d9d9] bg-[#f1f1f1] px-[10px] text-[13px] text-[#152B3D] outline-none placeholder:text-[#152B3D] focus:placeholder:opacity-0" />
                 <input type="text" inputMode="email" name="email" placeholder="Email*" className="h-[38px] w-full border-b border-[#d9d9d9] bg-[#f1f1f1] px-[10px] text-[13px] text-[#152B3D] outline-none placeholder:text-[#152B3D] focus:placeholder:opacity-0" />
