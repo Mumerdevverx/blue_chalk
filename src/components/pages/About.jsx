@@ -11,7 +11,7 @@ const aboutvideo = "/videos/aboutvideo.mp4";
 // ✅ Helper for image URL
 const getImageUrl = (url) => {
   if (!url) return 'https://via.placeholder.com/600x400?text=No+Image';
-  if (url.startsWith('http')) return url;
+  if (/^(?:https?:\/\/|data:image\/)/i.test(url)) return url;
   return `${API_BASE_URL}${url}`;
 };
 
