@@ -156,13 +156,13 @@ const News = () => {
               <>
                 {news.map((item) => (
                   <div key={item._id} className="group flex w-full flex-col border-t border-[#eeeeee] md:flex-row">
-                    <div className="w-full shrink-0 md:w-[43%]">
+                    <div className="w-full shrink-0 overflow-hidden md:w-[43%]">
                       <Link to={`/news/${item.slug}`} className="block">
                         <img
                           src={resolveNewsImageUrl(item.image)}
                           alt={item.title}
                           loading="lazy" // ✅ Images lazy load hongi
-                          className="h-[230px] md:h-[290px] lg:h-[270px] w-full grayscale transition duration-300 group-hover:grayscale-0"
+                          className="block h-[230px] w-full object-cover object-center grayscale transition duration-300 group-hover:grayscale-0 md:h-[290px] lg:h-[270px]"
                           onError={(e) => { e.target.src = "https://via.placeholder.com/400x300?text=No+Image"; }}
                         />
                       </Link>
