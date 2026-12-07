@@ -1,152 +1,150 @@
-# Blue Chalk Media — Frontend
+# Blue Chalk
 
-A modern, responsive web application for **Blue Chalk Media** built with **React 19**, **Vite**, **Tailwind CSS v4**, and **React Router v7**. This project serves as the frontend for a full-stack MERN application, featuring cinematic visual storytelling, dynamic media galleries, and portfolio showcases.
+Blue Chalk is a responsive React website for the Blue Chalk production studio. It combines cinematic landing-page media, project portfolios, studio information, awards, news, contact details, newsletter signup, and location maps.
 
----
+## Tech stack
 
-## 🚀 Tech Stack
+- React 19
+- React Router 7
+- Vite 8
+- Tailwind CSS 4
+- Mapbox GL and react-map-gl
+- React Icons
+- Oxlint
 
-- **Framework**: [React 19](https://react.dev/)
-- **Build Tool**: [Vite](https://vite.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Routing**: [React Router v7](https://reactrouter.com/)
-- **Icons**: [React Icons](https://react-icons.github.io/react-icons/) (Feather Icons)
-- **Linter**: [Oxlint](https://oxc.rs/)
+## Features
 
----
+- Video-led home page with dynamic media and selected work
+- Studio and team information
+- Filterable work portfolio with category, project detail, and slug-based routes
+- News and article listing with paginated results
+- Awards pages with project associations
+- Contact details, newsletter signup, public email lookup, and interactive maps
+- Responsive navigation, page transitions, loading states, and reduced-motion support
 
-## 🌟 Key Features & Pages
+## Routes
 
-### 1. Home / Landing Page (`/`)
-- Hero video player with responsive overlays and brand identity.
-- Right-side dynamic image slider fetched from the backend API.
-- Quick navigation links and mobile responsive drawer menu.
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/about` | About |
+| `/aboutpartner` | Partners |
+| `/work` | Work portfolio |
+| `/work/:slug` | Work detail |
+| `/news` | News |
+| `/news/:slug` | News detail |
+| `/awardpage`, `/awardpage/:slug` | Awards |
+| `/awards`, `/awards/:slug` | Awards aliases |
+| `/contact` | Contact |
+| `/privacy-policy` | Privacy policy |
+| `/terms-of-use` | Terms of use |
 
-### 2. About Page (`/about`)
-- Company introduction and embedded video presentation.
-- Interactive **9-Image On-Assignment Gallery** with smooth hover expansion.
-- Integrated **Services**, **Client & Partner Logos**, **Awards**, and **Meet the Team** components.
-- Interactive gallery images linked directly to related work projects.
-
-### 3. Work & Portfolio (`/work` & `/work/:slug`)
-- **Portfolio Listing (`/work`)**:
-  - Filter projects by categories: *Featured*, *All Projects*, *Branded*, *Entertainment*, *Social Impact*, *Documentary*.
-  - Dynamic responsive layout with hover states and action badges.
-- **Project Detail (`/work/:slug`)**:
-  - Flexible video player supporting both direct MP4 playback and YouTube embeds.
-  - Detailed narrative content and project metadata.
-  - Dynamic **Next Project** navigation and **Related Work** suggestions.
-  - Robust slug and ID-based routing fallback.
-
-### 4. News & Blogs (`/news` & `/news/:slug`)
-- Chronological news and blog listing.
-- Full blog detail view with media headers, rich text content, and back navigation.
-
-### 5. Other Pages
-- **Contact (`/contact`)**: Inquiries, address, and interactive form.
-- **Awards (`/awardpage`)**: Industry honors and recognition highlights.
-- **Privacy Policy (`/privacy-policy`)** & **Terms of Use (`/terms-of-use`)**.
-
----
-
-## 📁 Project Structure
-
-```text
-src/
-├── assets/                  # Static assets (images, videos, icons, logos)
-├── components/
-│   ├── landingpage/
-│   │   └── Home.jsx         # Landing page hero and slider
-│   ├── layout/
-│   │   ├── Header.jsx       # Global header & navigation
-│   │   ├── Footer.jsx       # Global footer
-│   │   └── Layout.jsx       # Nested route layout wrapper
-│   ├── pages/
-│   │   ├── About.jsx        # About Us & 9-image gallery
-│   │   ├── AboutAwards.jsx  # Awards section for About page
-│   │   ├── AboutPeopleData.jsx # Team members section
-│   │   ├── Awardpage.jsx    # Dedicated awards showcase
-│   │   ├── Contact.jsx      # Contact page
-│   │   ├── News.jsx         # News & blogs list
-│   │   ├── NewsBlogs.jsx    # News detail page
-│   │   ├── PrivacyPolicy.jsx
-│   │   ├── TermsOfUse.jsx
-│   │   └── Works.jsx        # Works wrapper
-│   ├── work/
-│   │   ├── AllProjectwork.jsx # Filterable work portfolio
-│   │   └── Workdetail.jsx   # Project detail with video player
-│   ├── Allroutes.jsx        # Route definitions
-│   └── PageLoader.jsx       # Loading indicator
-├── App.jsx                  # Main application component
-├── main.jsx                 # Vite application entry point
-├── index.css                # Global styles & Tailwind imports
-└── App.css                  # Custom styling & font utilities
-```
-
----
-
-## 🔗 Backend API Endpoints
-
-The frontend communicates with a backend server (default: `http://localhost:5000/api`):
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/home` | `GET` | Fetches landing hero media and slider images |
-| `/api/work` | `GET` | Fetches all portfolio projects |
-| `/api/work/slug/:slug` | `GET` | Fetches a single work project by slug |
-| `/api/about` | `GET` | Fetches About page textual content and video URL |
-| `/api/gallery` | `GET` | Fetches 9 on-assignment gallery images |
-| `/api/clients` | `GET` | Fetches partner and client logos |
-| `/api/team` | `GET` | Fetches team member profiles |
-| `/api/awards` | `GET` | Fetches awards and honors list |
-| `/api/news` | `GET` | Fetches all news/blog articles |
-| `/api/news/slug/:slug` | `GET` | Fetches a single news/blog article by slug |
-| `/api/contact` | `GET`, `POST` | Fetches contact info and submits contact forms |
-| `/api/footer` | `GET` | Fetches dynamic footer data |
-
----
-
-## 🛠️ Getting Started
+## Getting started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (version 18+ recommended)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- Backend server running on `http://localhost:5000`
+
+- Node.js 20.19+ or 22.12+
+- npm
+- A running Blue Chalk API
+- A Mapbox public access token for the contact-page maps
 
 ### Installation
 
-1. Clone the repository and navigate to the project directory:
-   ```bash
-   git clone <repository-url>
-   cd blue_chalk
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   The application will be accessible at `http://localhost:5173`.
-
-### Production Build
-
-To create an optimized production build:
 ```bash
-npm run build
+npm install
+cp .env.example .env
 ```
 
-To preview the production build locally:
+Set the environment variables in `.env`:
+
+```dotenv
+VITE_API_URL=http://localhost:5000
+VITE_MAPBOX_ACCESS_TOKEN=your_mapbox_public_token
+```
+
+`VITE_API_URL` is the origin of the backend API. It defaults to `http://localhost:5000` when it is not set.
+
+Start the local development server:
+
 ```bash
+npm run dev
+```
+
+Vite will print the local URL, typically `http://localhost:5173`.
+
+## Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `VITE_API_URL` | Yes | Backend origin, for example `http://localhost:5000` or a deployed API URL |
+| `VITE_MAPBOX_ACCESS_TOKEN` | For maps | Public Mapbox token used by the Contact page |
+
+Vite environment variables are included in client-side code. Only use public or client-safe values.
+
+## API integration
+
+The frontend reads data from the backend configured by `VITE_API_URL`. The main endpoints used by the application are:
+
+| Endpoint | Method | Used for |
+| --- | --- | --- |
+| `/api/home` | `GET` | Home page media |
+| `/api/work` | `GET` | Portfolio project list |
+| `/api/work/featured` | `GET` | Featured projects |
+| `/api/work/slug/:slug` | `GET` | Project details |
+| `/api/about` | `GET` | About page content |
+| `/api/gallery` | `GET` | About gallery |
+| `/api/clients` | `GET` | Partner and client logos |
+| `/api/team` | `GET` | Team profiles |
+| `/api/awards` | `GET` | Awards |
+| `/api/awards/slug/:slug` | `GET` | Award details |
+| `/api/news?page=&limit=&summary=` | `GET` | News and blog listings |
+| `/api/news/slug/:slug` | `GET` | News detail |
+| `/api/contact` | `GET` | Contact locations and details |
+| `/api/contact/newsletter` | `POST` | Newsletter subscription requests |
+| `/api/email/public-recipient` | `GET` | Public contact email |
+| `/api/footer` | `GET` | Footer content |
+
+The backend is not included in this repository. The frontend can still start without it, but API-backed content will not load until the backend and `VITE_API_URL` are configured.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint |
+
+## Project structure
+
+```text
+src/
+├── assets/                 # Images and static media
+├── components/
+│   ├── landingpage/        # Home page
+│   ├── layout/             # Navbar, footer, and page layout
+│   ├── pages/              # About, contact, news, awards, and policies
+│   ├── work/               # Portfolio and project detail
+│   ├── Allroutes.jsx       # Application routes and transitions
+│   ├── PageLoader.jsx      # Initial page loading state
+│   └── common/             # Shared UI components
+├── config/
+│   └── api.js              # API base URL and image URL helpers
+├── utils/
+│   └── workSlug.js         # Work slug utilities
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+public/                     # Public fonts, videos, and icons
+vercel.json                 # SPA fallback configuration
+```
+
+## Production build
+
+```bash
+npm run build
 npm run preview
 ```
 
-### Linting
-
-Run Oxlint to check code quality:
-```bash
-npm run lint
-```
+For Vercel deployment, set `VITE_API_URL` and `VITE_MAPBOX_ACCESS_TOKEN` in the project environment settings. The included `vercel.json` rewrites all routes to `index.html` so React Router can handle direct navigation and refreshes.
